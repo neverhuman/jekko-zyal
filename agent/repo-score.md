@@ -7,12 +7,12 @@
 - Target stack ID: `rust-ts-vite-react-postgres-bounded-python`
 - Target stack: `Rust core + TypeScript/React/Vite + PostgreSQL + generated contracts + exception-only Python AI/data service`
 - Repo: `.`
-- Run ID: `1781216049`
-- Started at: `1781216049`
-- Elapsed: `58` ms
+- Run ID: `1781228446`
+- Started at: `1781228446`
+- Elapsed: `1057` ms
 - Scope: `full`
-- Raw score: `86`
-- Final score: `86`
+- Raw score: `85`
+- Final score: `85`
 - Decision: `advisory`
 - Minimum score: `85`
 - Caps applied: `none`
@@ -70,9 +70,9 @@
 
 ## Copy-Code Redundancy
 
-- Status: `review` hard=`0` warning=`1` files=`2`
+- Status: `review` hard=`0` warning=`5` files=`44`
 - Policy: min-lines=`10` min-tokens=`100` max-findings=`50` include-tests=`false` strict=`false`
-- Duplicate volume: lines=`1` tokens=`2` bytes=`20`
+- Duplicate volume: lines=`14` tokens=`25` bytes=`267`
 
 - Notes:
   - hard classes are limited to exact active-source file matches and substantial exact same-name units
@@ -81,38 +81,42 @@
 
 | Kind | Severity | Language | Lines | Tokens | Instances | Reason |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| `ExactUnitDifferentName` | `Warning` | `rust` | 1 | 2 | `crates/domain/src/lib.rs:24-25, crates/domain/src/lib.rs:33-34, crates/domain/src/lib.rs:50-51` | `same body appears under different names across files` |
+| `ExactUnitSameName` | `Warning` | `rust` | 7 | 7 | `crates/zyalc/src/live_audit/report.rs:20-27, crates/zyalc/src/replay_verify.rs:54-61` | `same-name semantic unit copied across multiple files` |
+| `ExactUnitSameName` | `Warning` | `rust` | 4 | 12 | `crates/zyalc/src/live_audit/tests.rs:10-14, crates/zyalc/src/replay_verify.rs:300-304` | `same-name semantic unit copied across multiple files` |
+| `ExactUnitDifferentName` | `Warning` | `rust` | 1 | 2 | `crates/zyalc/src/runbook_lint/query.rs:70-71, crates/zyalc/src/runbook_lint/query.rs:125-126, crates/zyalc/src/runbook_lint/query.rs:133-134` | `same body appears under different names across files` |
+| `ExactUnitDifferentName` | `Warning` | `rust` | 1 | 1 | `crates/zyal-core/src/forbidden.rs:107-108, crates/zyal-core/src/forbidden.rs:115-116, crates/zyal-core/src/forbidden.rs:137-138` | `same body appears under different names across files` |
+| `ExactUnitDifferentName` | `Warning` | `rust` | 1 | 3 | `crates/zyalc/src/compile/validation.rs:218-219, crates/zyalc/src/compile/validation.rs:224-225` | `same body appears under different names across files` |
 
 ## Dimensions
 
 | Dimension | Weight | Score | Weighted | Evidence |
 | --- | ---: | ---: | ---: | --- |
 | Ownership and navigation surface | 13 | 100 | 13.00 | root `AGENTS.md` present; owner map present |
-| Contract and boundary integrity | 13 | 98 | 12.74 | contract surface found; generated contract artifacts found |
+| Contract and boundary integrity | 13 | 88 | 11.44 | contract surface found; generated contract artifacts found |
 | Proof lanes and test routing | 12 | 100 | 12.00 | one-command setup/validation lane found; deterministic fast lane found |
 | Security and supply-chain posture | 12 | 80 | 9.60 | lockfile present; secret or dependency scan tooling found |
-| Code shape and semantic surface | 12 | 90 | 10.80 | largest authored code file: crates/domain/src/lib.rs (57 LOC); copy-code advisory classes found: 1 (advisory only, no score impact) |
-| Data truth and workflow safety | 8 | 85 | 6.80 | database surface present; structured db boundary manifest present |
-| Observability and repair evidence | 8 | 81 | 6.48 | ops/observability directory present; repair receipts or raw artifact language found |
+| Code shape and semantic surface | 12 | 80 | 9.60 | largest authored code file: crates/zyal-supervisor/src/planner.rs (393 LOC); most code files stay under 300 LOC |
+| Data truth and workflow safety | 8 | 95 | 7.60 | database surface present; structured db boundary manifest present |
+| Observability and repair evidence | 8 | 88 | 7.04 | observability libraries or patterns found; ops/observability directory present |
 | Context economy and agent instructions | 7 | 93 | 6.51 | root `AGENTS.md` present; root `AGENTS.md` stays short |
-| Jankurai tool adoption and CI replacement | 7 | 17 | 1.19 | control-plane files present; applicable=15 |
+| Jankurai tool adoption and CI replacement | 7 | 25 | 1.75 | control-plane files present; applicable=16 |
 | Python containment and polyglot hygiene | 4 | 100 | 4.00 | no Python files in scope |
-| Build speed signals | 4 | 80 | 3.20 | build acceleration markers found; targeted test/build commands found |
+| Build speed signals | 4 | 50 | 2.00 | build acceleration markers found; locked dependency graph present |
 
 ## Reference Profile Structure
 
-- Applicable cells: `4` canonical=`4` noncanonical=`0` guidance missing=`0`
+- Applicable cells: `2` canonical=`2` noncanonical=`0` guidance missing=`1`
 
 | Cell | Status | Canonical | Detected | Aliases | Guidance | Owner | Proof lane | Agent fix |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `web` | `not_applicable` | `apps/web/` | `-` | `frontend/, ui/, packages/web/, packages/ui/` | `not_required` | `apps/web` | `rendered UX / Playwright` | `no action` |
 | `api` | `not_applicable` | `apps/api/` | `-` | `api/, server/, backend/` | `not_required` | `apps/api` | `edge handler / contract tests` | `no action` |
-| `domain` | `canonical` | `crates/domain/` | `crates/domain` | `domain/, core/` | `present` | `crates/domain` | `unit / property tests` | `keep `crates/domain/AGENTS.md` aligned with owns / forbidden / proof lane guidance` |
+| `domain` | `not_applicable` | `crates/domain/` | `-` | `domain/, core/` | `not_required` | `crates/domain` | `unit / property tests` | `no action` |
 | `application` | `not_applicable` | `crates/application/` | `-` | `application/, usecases/, use-cases/` | `not_required` | `crates/application` | `use-case / authz tests` | `no action` |
 | `adapters` | `not_applicable` | `crates/adapters/` | `-` | `adapters/, infra/, integrations/` | `not_required` | `crates/adapters` | `adapter integration tests` | `no action` |
 | `workers` | `not_applicable` | `crates/workers/` | `-` | `workers/, jobs/, scheduler/, queue/` | `not_required` | `crates/workers` | `workflow / replay tests` | `no action` |
-| `contracts` | `canonical` | `contracts/` | `contracts` | `openapi/, protobuf/, json-schema/, generated/` | `present` | `contracts` | `generation / drift checks` | `keep `contracts/AGENTS.md` aligned with owns / forbidden / proof lane guidance` |
-| `db` | `canonical` | `db/` | `db` | `migrations/, constraints/, sql/` | `present` | `db` | `migration / constraint tests` | `keep `db/AGENTS.md` aligned with owns / forbidden / proof lane guidance` |
+| `contracts` | `not_applicable` | `contracts/` | `-` | `openapi/, protobuf/, json-schema/, generated/` | `not_required` | `contracts` | `generation / drift checks` | `no action` |
+| `db` | `canonical` | `db/` | `db` | `migrations/, constraints/, sql/` | `missing` | `db` | `migration / constraint tests` | `add `db/AGENTS.md` with owns / forbidden / proof lane guidance` |
 | `python-ai` | `not_applicable` | `python/ai-service/` | `-` | `python/, ai-service/, evals/, embeddings/, model/` | `not_required` | `python/ai-service` | `eval / contract tests` | `no action` |
 | `ops` | `canonical` | `ops/` | `.github, .github/workflows, ops` | `.github/, .github/workflows/, ci/, release/, observability/, security/` | `present` | `ops` | `security lane / workflow lint` | `keep `ops/AGENTS.md` aligned with owns / forbidden / proof lane guidance` |
 
@@ -125,35 +129,35 @@
 ## Tool Adoption
 
 - Control plane present: `true`
-- Applicable tools: `15`
-- Configured: `5`
+- Applicable tools: `16`
+- Configured: `12`
 - CI evidence: `0`
 - Artifact verified: `0`
 - Replaced count: `0`
-- Missing CI evidence: `audit-ci, proof-routing, proofbind, proofmark-rust, copy-code, security, ci-bad-behavior, git-bad-behavior, release-bad-behavior, contract-drift, rust-witness, authz-matrix, agent-tool-supply, release-readiness, cost-budget`
+- Missing CI evidence: `audit-ci, proof-routing, proofbind, proofmark-rust, copy-code, security, ci-bad-behavior, git-bad-behavior, release-bad-behavior, db-migration-analyze, contract-drift, rust-witness, authz-matrix, agent-tool-supply, release-readiness, cost-budget`
 
 | Tool | Category | Mode | Status | Replaced | Artifacts |
 | --- | --- | --- | --- | --- | --- |
-| `audit-ci` | `audit` | `auto` | `configured` | `manual repo scoring, ad hoc score gates` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
-| `proof-routing` | `proof` | `auto` | `configured` | `ad hoc proof lane selection, manual proof receipts` | `.jankurai/repo-score.json, .jankurai/repo-score.md, target/jankurai/repair-queue.jsonl` |
-| `proofbind` | `proof` | `auto` | `missing` | `manual changed-surface routing, ad hoc proof obligation lists` | `target/jankurai/proofbind/surface-witness.json, target/jankurai/proofbind/obligations.json` |
-| `proofmark-rust` | `proof` | `auto` | `missing` | `line-only coverage review, manual in-diff mutation review` | `target/jankurai/proofmark/proofmark-receipt.json, target/jankurai/proofmark/proof-receipt.json` |
+| `audit-ci` | `audit` | `advisory` | `configured` | `manual repo scoring, ad hoc score gates` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
+| `proof-routing` | `proof` | `advisory` | `configured` | `ad hoc proof lane selection, manual proof receipts` | `.jankurai/repo-score.json, .jankurai/repo-score.md, target/jankurai/repair-queue.jsonl` |
+| `proofbind` | `proof` | `auto` | `configured` | `manual changed-surface routing, ad hoc proof obligation lists` | `target/jankurai/proofbind/surface-witness.json, target/jankurai/proofbind/obligations.json` |
+| `proofmark-rust` | `proof` | `auto` | `configured` | `line-only coverage review, manual in-diff mutation review` | `target/jankurai/proofmark/proofmark-receipt.json, target/jankurai/proofmark/proof-receipt.json` |
 | `copy-code` | `audit` | `auto` | `missing` | `ad hoc copy-code review, manual duplication triage` | `target/jankurai/copy-code.json, target/jankurai/copy-code.md` |
-| `security` | `security` | `auto` | `configured` | `gitleaks, dependency review, SBOM/provenance` | `target/jankurai/security/evidence.json` |
-| `ci-bad-behavior` | `security` | `auto` | `missing` | `mutable workflow refs, secret echo/debug workflow checks, non-blocking security scans` | `target/jankurai/language-bad-behavior.log` |
-| `git-bad-behavior` | `audit` | `auto` | `missing` | `destructive git automation, force-push release scripts, hidden stash-based state` | `target/jankurai/language-bad-behavior.log` |
-| `release-bad-behavior` | `release` | `auto` | `missing` | `manual release checklist, ad hoc tag and artifact review, manual provenance review` | `target/jankurai/language-bad-behavior.log` |
+| `security` | `security` | `advisory` | `configured` | `gitleaks, dependency review, SBOM/provenance` | `target/jankurai/security/evidence.json` |
+| `ci-bad-behavior` | `security` | `advisory` | `configured` | `mutable workflow refs, secret echo/debug workflow checks, non-blocking security scans` | `target/jankurai/language-bad-behavior.log` |
+| `git-bad-behavior` | `audit` | `advisory` | `configured` | `destructive git automation, force-push release scripts, hidden stash-based state` | `target/jankurai/language-bad-behavior.log` |
+| `release-bad-behavior` | `release` | `auto` | `configured` | `manual release checklist, ad hoc tag and artifact review, manual provenance review` | `target/jankurai/language-bad-behavior.log` |
 | `ux-qa` | `ux` | `auto` | `not_applicable` | `playwright, axe-core, visual baselines` | `target/jankurai/ux-qa.json` |
-| `db-migration-analyze` | `db` | `auto` | `not_applicable` | `manual migration review` | `target/jankurai/migration-report.json` |
-| `contract-drift` | `contract` | `auto` | `configured` | `handwritten contract drift checks, openapi diff` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
+| `db-migration-analyze` | `db` | `auto` | `missing` | `manual migration review` | `target/jankurai/migration-report.json` |
+| `contract-drift` | `contract` | `auto` | `missing` | `handwritten contract drift checks, openapi diff` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
 | `rust-witness` | `rust` | `auto` | `configured` | `manual witness graphing` | `target/jankurai/rust/witness-graph.json` |
 | `vibe-coverage` | `audit` | `auto` | `not_applicable` | `manual vibe-coding coverage spreadsheet` | `target/jankurai/vibe-coverage.json, target/jankurai/vibe-coverage.md` |
 | `coverage-evidence` | `proof` | `auto` | `not_applicable` | `manual coverage report review, ad hoc mutation survivor review` | `target/jankurai/coverage/coverage-audit.json, target/jankurai/coverage/coverage-audit.md` |
 | `authz-matrix` | `security` | `auto` | `missing` | `manual authz matrix review` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
 | `input-boundary` | `security` | `auto` | `not_applicable` | `manual unsafe sink review` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
-| `agent-tool-supply` | `security` | `auto` | `missing` | `manual MCP/tool trust review` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
-| `release-readiness` | `release` | `auto` | `missing` | `manual launch checklist` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
-| `cost-budget` | `release` | `auto` | `missing` | `manual spend review` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
+| `agent-tool-supply` | `security` | `advisory` | `configured` | `manual MCP/tool trust review` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
+| `release-readiness` | `release` | `auto` | `configured` | `manual launch checklist` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
+| `cost-budget` | `release` | `auto` | `configured` | `manual spend review` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
 
 ## Boundary Reclassifications
 
@@ -161,48 +165,96 @@ No audited runtime boundary reclassifications declared.
 
 ## Findings
 
-1. `medium` `security` `.github/workflows/jankurai.yml`
+1. `medium` `shape` `.`
+   Rule: `HLT-001-DEAD-MARKER`
+   Check: `HLT-001-DEAD-MARKER:shape` `soft` confidence `0.76`
+   Route: TLR `Entropy`, lane `fast`, owner `tools`
+   Docs: `docs/audit-rubric.md#future-hostile-language-rule`
+   Reason: `Code shape and semantic surface` scored 80 below the standard floor of 85
+   Fix: split large or ambiguous authored code into smaller semantic modules with focused tests
+   Rerun: `just fast`
+   Fingerprint: `sha256:0cac0dbf73260b8466ed1577a923aaf1cbd0907a70f0539afd934faefd8a2e95`
+   Evidence: largest authored code file: crates/zyal-supervisor/src/planner.rs (393 LOC), most code files stay under 300 LOC, copy-code advisory classes found: 5 (advisory only, no score impact), rust bad-behavior advisory signals: 148
+2. `medium` `security` `.github/workflows/jankurai.yml`
    Rule: `HLT-016-SUPPLY-CHAIN-DRIFT`
    Check: `HLT-016-SUPPLY-CHAIN-DRIFT:security` `soft` confidence `0.76`
-   Route: TLR `Security, secrets, agency`, lane `security`, owner `ops`
+   Route: TLR `Security, secrets, agency`, lane `security`, owner `ci-release`
    Docs: `docs/audit-rubric.md#top-level-risk-mapping`
    Reason: `Security and supply-chain posture` scored 80 below the standard floor of 85
    Fix: wire secret, dependency, provenance, and workflow scans into an operational CI lane
    Rerun: `just security`
    Fingerprint: `sha256:3e21704bc51e05ff9b3194cbc4eea62a77cce19f572ea9056e29ca3ce474c7bd`
    Evidence: lockfile present, secret or dependency scan tooling found, provenance/SBOM tooling found, workflow linting tooling found
-2. `medium` `proof` `Justfile`
+3. `medium` `proof` `Justfile`
    Rule: `HLT-018-PERF-CONCURRENCY-DRIFT`
    Check: `HLT-018-PERF-CONCURRENCY-DRIFT:proof` `soft` confidence `0.76`
-   Route: TLR `Verification`, lane `fast`, owner `workspace`
+   Route: TLR `Verification`, lane `fast`, owner `ci-release`
    Docs: `docs/testing.md`
-   Reason: `Build speed signals` scored 80 below the standard floor of 85
+   Reason: `Build speed signals` scored 50 below the standard floor of 85
    Fix: add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration
    Rerun: `just fast`
-   Fingerprint: `sha256:2f2531223d7f7036c20d44b58cd52e64aa53ffd6cb85e01e541c1feff0c09cb2`
-   Evidence: build acceleration markers found, targeted test/build commands found, locked dependency graph present, CI cache hint found
-3. `medium` `observability` `docs/testing.md`
-   Rule: `HLT-017-OPAQUE-OBSERVABILITY`
-   Check: `HLT-017-OPAQUE-OBSERVABILITY:observability` `soft` confidence `0.76`
-   Route: TLR `Repair`, lane `observability`, owner `standard`
-   Docs: `agent/JANKURAI_STANDARD.md#repair-receipts`
-   Reason: `Observability and repair evidence` scored 81 below the standard floor of 85
-   Fix: add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof
-   Rerun: `just score`
-   Fingerprint: `sha256:32a557e34c3317159b29be5db73dbff23f456d7ff2cff22b9363c020f56a593c`
-   Evidence: ops/observability directory present, repair receipts or raw artifact language found, agent-friendly exception pattern found, repair-hint and receipt convention are documented
+   Fingerprint: `sha256:e0640a7b56e3471c83bc85d24ac89f5e149350a88408aaa784003935c3650817`
+   Evidence: build acceleration markers found, locked dependency graph present
+4. `medium` `context` `db/`
+   Rule: `HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP`
+   Check: `HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP:context` `soft` confidence `0.88`
+   Route: TLR `Context/setup`, lane `fast`, owner `data`
+   Docs: `docs/audit-rubric.md#required-shape`
+   Reason: reference-profile cell `db` lacks local AGENTS.md guidance
+   Fix: add `db/AGENTS.md` with owns / forbidden / proof lane guidance
+   Rerun: `just fast`
+   Fingerprint: `sha256:6135e5d13eb5b4fe2b2a0e399b79552b144c635bdfaeebdbda66bf1289eae38a`
+   Evidence: canonical_path=db/, detected_paths=db, guidance_status=missing, owner=db, proof_lane=migration / constraint tests
+5. `medium` `governance` `db/migrations/20260522120000_zyal_port_workflow/migration.sql`
+   Rule: `HLT-045-GENERATED-ZONE-GOVERNANCE`
+   Check: `HLT-045-GENERATED-ZONE-GOVERNANCE:governance` `soft` confidence `0.76`
+   Route: TLR `Contracts/data`, lane `contract`, owner `data`
+   Docs: `agent/JANKURAI_STANDARD.md#generated-zones`
+   Reason: generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260522120000_zyal_port_workflow/migration.sql` instead of a regeneration
+   Fix: revert the in-place edit to `db/migrations/20260522120000_zyal_port_workflow/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand
+   Rerun: `just fast`
+   Fingerprint: `sha256:c87f8054e938828954e798f47452ca285cc57d9d7c5f01c78fc5835efb898973`
+   Evidence: `db/migrations/20260522120000_zyal_port_workflow/migration.sql` was hand-edited inside declared generated zone `db/migrations/`
+6. `medium` `governance` `db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql`
+   Rule: `HLT-045-GENERATED-ZONE-GOVERNANCE`
+   Check: `HLT-045-GENERATED-ZONE-GOVERNANCE:governance` `soft` confidence `0.76`
+   Route: TLR `Contracts/data`, lane `contract`, owner `data`
+   Docs: `agent/JANKURAI_STANDARD.md#generated-zones`
+   Reason: generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql` instead of a regeneration
+   Fix: revert the in-place edit to `db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand
+   Rerun: `just fast`
+   Fingerprint: `sha256:849e260fc6c808f146d4990bebdd37181bc531b9c9a84f03d9fe8d7d5f045d49`
+   Evidence: `db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql` was hand-edited inside declared generated zone `db/migrations/`
+7. `medium` `governance` `db/migrations/README.md`
+   Rule: `HLT-045-GENERATED-ZONE-GOVERNANCE`
+   Check: `HLT-045-GENERATED-ZONE-GOVERNANCE:governance` `soft` confidence `0.76`
+   Route: TLR `Contracts/data`, lane `contract`, owner `data`
+   Docs: `agent/JANKURAI_STANDARD.md#generated-zones`
+   Reason: generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/README.md` instead of a regeneration
+   Fix: revert the in-place edit to `db/migrations/README.md` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand
+   Rerun: `just fast`
+   Fingerprint: `sha256:5d2fd628372810295d0ae592c0e855a290baacbccc16ee8f140e74b71231a186`
+   Evidence: `db/migrations/README.md` was hand-edited inside declared generated zone `db/migrations/`
 
 ## Policy
 
 - Policy file: `./agent/audit-policy.toml`
 - Minimum score: `85`
-- Fail on: `critical, high`
+- Fail on: ``
 
 ## Agent Fix Queue
 
-1. `medium` `HLT-018-PERF-CONCURRENCY-DRIFT` `Justfile` - add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration
+1. `medium` `HLT-045-GENERATED-ZONE-GOVERNANCE` `db/migrations/20260522120000_zyal_port_workflow/migration.sql` - revert the in-place edit to `db/migrations/20260522120000_zyal_port_workflow/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand
+   Route: `Contracts/data`/`contract`
+2. `medium` `HLT-045-GENERATED-ZONE-GOVERNANCE` `db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql` - revert the in-place edit to `db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand
+   Route: `Contracts/data`/`contract`
+3. `medium` `HLT-045-GENERATED-ZONE-GOVERNANCE` `db/migrations/README.md` - revert the in-place edit to `db/migrations/README.md` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand
+   Route: `Contracts/data`/`contract`
+4. `medium` `HLT-018-PERF-CONCURRENCY-DRIFT` `Justfile` - add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration
    Route: `Verification`/`fast`
-2. `medium` `HLT-017-OPAQUE-OBSERVABILITY` `docs/testing.md` - add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof
-   Route: `Repair`/`observability`
-3. `medium` `HLT-016-SUPPLY-CHAIN-DRIFT` `.github/workflows/jankurai.yml` - wire secret, dependency, provenance, and workflow scans into an operational CI lane
+5. `medium` `HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP` `db/` - add `db/AGENTS.md` with owns / forbidden / proof lane guidance
+   Route: `Context/setup`/`fast`
+6. `medium` `HLT-001-DEAD-MARKER` `.` - split large or ambiguous authored code into smaller semantic modules with focused tests
+   Route: `Entropy`/`fast`
+7. `medium` `HLT-016-SUPPLY-CHAIN-DRIFT` `.github/workflows/jankurai.yml` - wire secret, dependency, provenance, and workflow scans into an operational CI lane
    Route: `Security, secrets, agency`/`security`

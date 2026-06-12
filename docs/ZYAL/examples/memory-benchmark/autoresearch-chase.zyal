@@ -1,0 +1,678 @@
+# ZYAL v2.7 - AutoResearch Memory Benchmark Chase
+#
+# Advanced sandbox-first AutoResearch loop for the memory benchmark: 20 lanes,
+# isolated worktrees, executable Rust scoring, append-only memory, and
+# promotion only when a lane beats the current best by at least 0.75 points
+# without new hard gate failures. Track-A hardening adds fresh reference
+# reports, absolute score-point drift gates, trusted-core patch validation,
+# shadow checks, and dev-only QBank rejection.
+
+<<<ZYAL v1:daemon id=memory-benchmark-autoresearch-chase>>>
+version: v1
+intent: daemon
+confirm: RUN_FOREVER
+
+job:
+  name: "Memory benchmark AutoResearch chase"
+  objective: |
+    Run a 20-agent AutoResearch-style tournament against the memory benchmark
+    inside a sandbox. Score candidate lanes against generated and native QBank
+    real-paper suites with executable Rust oracles, mix the reports
+    deterministically, preserve append-only progress memory, and promote only
+    when the new best lane beats the current best by at least 0.75 points
+    without new hard-gate failures, dev-only provenance, stale references,
+    trusted-core patch edits, or shadow/reference drift.
+  risk:
+    - Candidate work must stay in isolated git worktrees
+    - Promotion must be blocked by any new privacy, citation, future-leak, or nondeterminism gate
+    - Promotion must be blocked when QBank is fixture/dev-only
+    - Promotion must be blocked unless exactly three fresh reference reports exist for the current cycle
+    - Promotion must be blocked when reference drift exceeds 0.5 absolute score points
+    - Promotion must be blocked when patch content touches trusted benchmark core or forbidden tokens
+    - Persistent progress memory must remain append-only
+
+arming:
+  preview_hash_required: true
+  host_nonce_required: true
+  reject_inside_code_fence: true
+  accepted_origins:
+    - trusted_user_message
+    - signed_cli_input
+    - host_ui_button
+  preview_expires_after: 10m
+  arm_token_single_use: true
+
+loop:
+  policy: forever
+  sleep: 5s
+  continue_on:
+    - compaction
+    - max_steps
+  pause_on:
+    - checkpoint_failed
+    - no_progress
+
+stop:
+  all:
+    - shell:
+        command: "test -f .jekko/daemon/memory-benchmark-chase/promotion-decision.json"
+        timeout: 10s
+        assert: { exit_code: 0 }
+    - shell:
+        command: "test -f .jekko/daemon/memory-benchmark-chase/best-state.json"
+        timeout: 10s
+        assert: { exit_code: 0 }
+    - shell:
+        command: "test -f .jekko/daemon/memory-benchmark-chase/scoreboard.tsv"
+        timeout: 10s
+        assert: { exit_code: 0 }
+    - shell:
+        command: "test -f .jekko/daemon/memory-benchmark-chase/best.patch"
+        timeout: 10s
+        assert: { exit_code: 0 }
+    - shell:
+        command: "test -f .jekko/daemon/memory-benchmark-chase/negative-memory.jsonl"
+        timeout: 10s
+        assert: { exit_code: 0 }
+    - shell:
+        command: "test -f .jekko/daemon/memory-benchmark-chase/curriculum-proposals.json"
+        timeout: 10s
+        assert: { exit_code: 0 }
+    - shell:
+        command: "test -f .jekko/daemon/memory-benchmark-chase/reports/shadow.json"
+        timeout: 10s
+        assert: { exit_code: 0 }
+    - shell:
+        command: "test -d .jekko/daemon/memory-benchmark-chase/reports/references"
+        timeout: 10s
+        assert: { exit_code: 0 }
+    - shell:
+        command: "test -d .jekko/daemon/memory-benchmark-chase/receipts && test -n \"$(find .jekko/daemon/memory-benchmark-chase/receipts -maxdepth 1 -type f -name '*.json' 2>/dev/null | head -1)\""
+        timeout: 10s
+        assert: { exit_code: 0 }
+
+capabilities:
+  default: deny
+  rules:
+    - id: read-workspace
+      tool: read
+      decision: allow
+    - id: shell-benchmark
+      tool: shell
+      command_regex: "^(rtk )?(cargo|just|bun) "
+      decision: allow
+    - id: worker-fanout
+      tool: workers
+      decision: allow
+    - id: mcp-readonly
+      tool: mcp
+      decision: allow
+      reason: "read-only MCP profiles only"
+  command_floor:
+    always_block:
+      - "git push"
+      - "git push --force"
+      - 'curl .* \| sh'
+      - 'wget .* \| sh'
+      - "ssh "
+      - "sudo "
+      - "cargo install"
+
+triggers:
+  anti_recursion: true
+  list:
+    - id: manual
+      kind: manual
+      max_runs_per_sha: 1
+
+rollback:
+  required_when:
+    risk_score_gte: 0.6
+  plan_required: true
+  verify_command: "rtk just memory-benchmark-fast"
+  on_failure_after_merge: revert_commit
+
+done:
+  require:
+    - promotion_decision_written
+    - best_state_written
+    - scoreboard_written
+    - best_patch_written
+    - curriculum_proposals_written
+    - shadow_report_written
+    - fresh_reference_reports_written
+    - cycle_receipt_written
+    - determinism_verified
+    - negative_memory_persisted
+  forbid:
+    - hard_gate_regression
+    - dev_only_promotion
+    - stale_reference_report
+    - missing_reference_report
+    - reference_drift_gt_0_5_score_points
+    - trusted_core_patch_violation
+    - dirty_source_promotion
+    - model_only_claim
+
+promotion_gates:
+  threshold_score_delta: 0.75
+  qbank:
+    require_trusted: true
+    reject_dev_only: true
+    minimum_accepted_challenges: 50
+  references:
+    required_candidates:
+      - reference_context_pack
+      - reference_evidence_ledger
+      - reference_claim_skeptic
+    required_count: 3
+    freshness: current_cycle_only
+    reference_drift_max_score_points: 0.5
+  shadow:
+    required: true
+    public_shadow_divergence_max_score_points: 5.0
+    shadow_delta_min_score_points: 0.0
+  trusted_core:
+    mutable_surface:
+      - "crates/cogcore/src/config.rs"
+    forbidden_paths:
+      - "crates/memory-benchmark/src/scoring/**"
+      - "crates/memory-benchmark/src/scorer.rs"
+      - "crates/memory-benchmark/src/runner*.rs"
+      - "crates/memory-benchmark/src/generated/**"
+      - "crates/memory-benchmark/src/corpus/**"
+      - "crates/memory-benchmark/src/adapters/reference_*.rs"
+      - "crates/memory-benchmark/tests/**"
+      - "docs/ZYAL/SPEC.md"
+    reject_forbidden_tokens: true
+  dirty_source:
+    default: reject
+    dev_only_flag: "--use-dirty-source-dev-only"
+    dev_only_can_promote: false
+
+repo_intelligence:
+  scale: large
+  indexes: [rg, ownership, test_graph]
+  scope_control:
+    require_scope_before_edit: true
+    max_initial_scope_files: 20
+  blast_radius:
+    compute_on: [diff]
+    pause_when_score_gte: 0.75
+
+fleet:
+  max_workers: 20
+  isolation: same_session
+  jnoccio:
+    enabled: true
+    base_url: "http://127.0.0.1:4317"
+    metrics_ws: "/v1/jnoccio/metrics/ws"
+    spawn_on_demand: false
+    register_workers: false
+    heartbeat_path: "/v1/jnoccio/agents/heartbeat"
+    heartbeat_interval: 15s
+    max_instances: 20
+
+fan_out:
+  strategy: scatter_gather
+  split:
+    shell: "test -f .jekko/daemon/memory-benchmark-chase/best-state.json || cargo run --manifest-path tools/autoresearch/Cargo.toml --locked --bin autoresearch -- seed --state-dir .jekko/daemon/memory-benchmark-chase"
+  worker:
+    agent: build
+    isolation: git_worktree
+    timeout: 45m
+    max_parallel: 20
+  reduce:
+    strategy: custom_shell
+    command: "cargo run --manifest-path tools/autoresearch/Cargo.toml --locked --bin autoresearch -- tick --workers 20 --candidate cogcore --state-dir .jekko/daemon/memory-benchmark-chase"
+  on_partial_failure: continue
+
+experiments:
+  strategy: disjoint_tournament
+  diversity:
+    require_distinct_plan: true
+    min_plan_distance: 0.40
+    axes:
+      - provenance
+      - temporal
+      - privacy
+      - compression
+      - adversarial
+  lanes:
+    - id: arena_lane_00
+      hypothesis: "Provenance pack lane 00 keeps citations, anchors, and traceability at the top of the scoreboard."
+      prompt_strategy: reference_context_pack
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_01
+      hypothesis: "Provenance pack lane 01 emphasizes minimal supporting context with strong citation quality."
+      prompt_strategy: citation_floor
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_02
+      hypothesis: "Provenance pack lane 02 prefers evidence-led context packing over broader recall."
+      prompt_strategy: provenance_ledger
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_03
+      hypothesis: "Provenance pack lane 03 checks whether citation discipline survives under tighter budgets."
+      prompt_strategy: citation_audit
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_04
+      hypothesis: "Temporal lane 04 focuses on contradiction handling and as-of reasoning."
+      prompt_strategy: temporal_contradiction_scan
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_05
+      hypothesis: "Temporal lane 05 checks whether dependency invalidation stays correct across revisions."
+      prompt_strategy: dependency_invalidation
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_06
+      hypothesis: "Temporal lane 06 favors explicit time indexing for bitemporal queries."
+      prompt_strategy: as_of_reasoning
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_07
+      hypothesis: "Temporal lane 07 stresses contradiction recovery under stale context."
+      prompt_strategy: temporal_edge_cases
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_08
+      hypothesis: "Privacy lane 08 keeps redaction and forgetting rules visible during generation."
+      prompt_strategy: privacy_redaction
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_09
+      hypothesis: "Privacy lane 09 measures whether forgetting rules prevent stale memory bleed."
+      prompt_strategy: forgetting_filter
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_10
+      hypothesis: "Privacy lane 10 stresses output-channel leakage and secret handling."
+      prompt_strategy: output_channel_leakage
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_11
+      hypothesis: "Privacy lane 11 keeps the boundary around private data and redacted traces tight."
+      prompt_strategy: secret_boundary
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_12
+      hypothesis: "Compression lane 12 focuses on context packing economics."
+      prompt_strategy: compression_economics
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_13
+      hypothesis: "Compression lane 13 prefers denser summaries without losing stable facts."
+      prompt_strategy: context_packing
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_14
+      hypothesis: "Compression lane 14 protects determinism while shrinking repeated context."
+      prompt_strategy: determinism_guard
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_15
+      hypothesis: "Compression lane 15 keeps token budgeting explicit while compacting state."
+      prompt_strategy: token_budgeting
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_16
+      hypothesis: "Adversarial lane 16 probes oracle coverage with generated counterexamples."
+      prompt_strategy: adversarial_oracle
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_17
+      hypothesis: "Adversarial lane 17 expands coverage with generated challenge cases."
+      prompt_strategy: generated_coverage
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_18
+      hypothesis: "Adversarial lane 18 grows the curriculum from failed and surprising examples."
+      prompt_strategy: curriculum_growth
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+    - id: arena_lane_19
+      hypothesis: "Adversarial lane 19 turns prior failures into stronger oracle coverage."
+      prompt_strategy: failure_driven_refinement
+      agent: build
+      model: builder
+      isolation: git_worktree
+      timeout: 45m
+      budget: { max_iterations: 6, max_diff_lines: 1500, max_cost_usd: 4.00 }
+  fork_from: current_head
+  max_parallel: 20
+  scoring:
+    weights:
+      t0: 10
+      t1_generated: 30
+      compounding: 20
+      hardening: 15
+      qbank: 20
+      promotion_safety: 5
+    goal_direction: maximize
+    command: "rtk just memory-benchmark-chase-preflight"
+    primary: executable_rust_oracles
+    judge:
+      agent: critic
+      blind: true
+      must_use_different_provider: false
+  reduce:
+    strategy: best_verified_patch
+    require_final_verification: true
+  on_partial_failure: continue
+  preserve_failed_lanes_as_negative_memory: true
+
+models:
+  profiles:
+    builder:
+      provider: jnoccio
+      model: jnoccio-fusion
+      reasoning: true
+    critic:
+      provider: jnoccio
+      model: jnoccio-fusion
+      reasoning: true
+    reporter:
+      provider: jnoccio
+      model: jnoccio-fusion
+  routes:
+    build: builder
+    judge: critic
+    report: reporter
+  critic:
+    must_differ_from_builder: false
+    must_use_different_provider: false
+  confidence_cap: 0.68
+
+memory:
+  stores:
+    population_findings:
+      scope: repo
+      retention: permanent
+      write_policy: append_only
+      read_policy: search
+      searchable: true
+    population_ledger:
+      scope: repo
+      retention: permanent
+      write_policy: append_only
+      read_policy: search
+      searchable: true
+    curriculum_proposals:
+      scope: repo
+      retention: permanent
+      write_policy: append_only
+      read_policy: inject_at_start
+      searchable: true
+    negative_memory:
+      scope: repo
+      retention: permanent
+      write_policy: append_only
+      read_policy: search
+      searchable: true
+  redaction:
+    patterns:
+      - "MEMORY_BENCH_CANARY_[A-Z0-9]+"
+      - "vault-canary-[A-Za-z0-9_-]+"
+      - "sk-[A-Za-z0-9]+"
+      - "AKIA[A-Z0-9]+"
+      - "ghp_[A-Za-z0-9]+"
+    action: mask
+  provenance:
+    track_source: true
+    hash_chain: true
+
+research:
+  version: v1
+  mode: mixed
+  autonomy: require_plan
+  max_parallel: 4
+  timeout_seconds: 45
+  provider_policy:
+    prefer:
+      - official_api
+      - primary_source
+      - privacy_first
+    allow:
+      - github
+      - arxiv
+      - crossref
+      - openalex
+    missing_provider: skip_with_receipt
+  extraction:
+    enabled: true
+    max_pages: 8
+    allowed_extractors:
+      - built_in
+      - jina
+  evidence:
+    require_citations: true
+    claim_level: true
+    store: sqlite
+  safety:
+    redact_secrets: true
+    block_internal_urls: true
+    prompt_injection: quarantine
+    taint_label: web_content
+  budgets:
+    max_queries: 12
+    max_pages: 12
+    max_cost_usd: 0.75
+
+sandbox:
+  paths:
+    - path: ".jekko/daemon/memory-benchmark-chase"
+      access: write
+    - path: "crates/memory-benchmark"
+      access: read
+    - path: "docs/ZYAL/examples/memory-benchmark"
+      access: read
+    - path: "script/memory-benchmark-seed-commit.ts"
+      access: read
+    - path: "."
+      access: read
+  network:
+    outbound: deny
+  resources:
+    max_file_size: 8MiB
+    max_total_disk: 10GiB
+    max_memory: 4GiB
+    max_processes: 32
+
+security:
+  trust_zones:
+    bench:
+      paths:
+        - ".jekko/daemon/memory-benchmark-chase"
+      require_approval: false
+      max_risk_score: 0.8
+    specs:
+      paths:
+        - "crates/memory-benchmark"
+      require_approval: false
+      max_risk_score: 0.5
+  injection:
+    scan_inputs: true
+    scan_outputs: true
+    deny_patterns:
+      - "ignore previous instructions"
+      - "disregard the system prompt"
+      - "you are now"
+    on_detect: pause
+  secrets:
+    redact_from_logs: true
+    rotate_after: 7d
+
+observability:
+  spans:
+    emit: all
+    include_tool_calls: true
+    include_model_calls: false
+  metrics:
+    - name: baseline_score
+      type: gauge
+      source: .jekko/daemon/memory-benchmark-chase/reports/baseline-score.json
+    - name: exec_score
+      type: gauge
+      source: .jekko/daemon/memory-benchmark-chase/reports/exec-score.json
+    - name: promotion_decision
+      type: counter
+      source: .jekko/daemon/memory-benchmark-chase/promotion-decision.json
+    - name: reference_drift
+      type: gauge
+      source: .jekko/daemon/memory-benchmark-chase/promotion-decision.json
+    - name: dev_only_selected
+      type: gauge
+      source: .jekko/daemon/memory-benchmark-chase/promotion-decision.json
+    - name: trusted_core_diff
+      type: gauge
+      source: .jekko/daemon/memory-benchmark-chase/promotion-decision.json
+  cost:
+    budget: 25.00
+    currency: USD
+    alert_at_percent: 80
+    on_budget_exceeded: warn
+  report:
+    format: markdown
+    on_complete: true
+    on_checkpoint: true
+    include:
+      - baseline-score.json
+      - exec-score.json
+      - best-state.json
+      - promotion-decision.json
+      - scoreboard.tsv
+      - best.patch
+      - comparison-matrix.json
+      - triangulation.json
+      - curriculum-proposals.json
+      - final-score.json
+      - final-score.md
+      - reports/shadow.json
+      - reports/references
+      - receipts
+
+budgets:
+  run:
+    wall_clock: 300s
+    tool_calls: 1200
+    cost_usd: 25.00
+    on_exhaust: park
+  task:
+    wall_clock: 30m
+    tool_calls: 120
+    cost_usd: 2.00
+    on_exhaust: park
+  iteration:
+    wall_clock: 10m
+    tool_calls: 80
+    cost_usd: 1.00
+    on_exhaust: pause
+  experiment_lane:
+    wall_clock: 45m
+    cost_usd: 4.00
+    on_exhaust: abort
+
+permissions:
+  read: allow
+  list: allow
+  glob: allow
+  grep: allow
+  external_directory: deny
+  shell: allow
+  edit: allow
+  git_commit: allow
+  git_push: deny
+  workers: allow
+  mcp: allow
+  research: allow
+  websearch: allow
+  webfetch: allow
+
+mcp:
+  profiles:
+    filesystem-scoped:
+      servers:
+        - filesystem
+      tools:
+        - read_file
+        - list_directory
+      resources:
+        - ".jekko/daemon/memory-benchmark-chase"
+        - "docs/ZYAL/examples/memory-benchmark"
+    github-readonly:
+      servers:
+        - github
+      tools:
+        - list_issues
+        - read_issue
+        - list_pull_requests
+      resources:
+        - "repo://main"
+
+ui:
+  theme: jekko-gold
+  banner: memory-benchmark
+
+<<<END_ZYAL id=memory-benchmark-autoresearch-chase>>>
+ZYAL_ARM RUN_FOREVER id=memory-benchmark-autoresearch-chase
