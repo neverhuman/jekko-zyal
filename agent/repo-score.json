@@ -1,17 +1,17 @@
 {
-  "report_fingerprint": "sha256:2e5816ea7ab021ea190ab31b996343c33e00a90790ce70ca12d5163aecedd4db",
-  "input_fingerprint": "sha256:2c60bede1fba67f1e5992c55ca107beef67031999b6660c525bbf7e6ef771fbd",
-  "policy_fingerprint": "sha256:d3d4e9216bf89c824b97191fc7df61ec421867dd5fd0d7a6c3fb33527d0b403a",
+  "report_fingerprint": "sha256:28dab8afb8623c5be326ca89a015f9e94039462c1ce07aba912cd5d2897459b2",
+  "input_fingerprint": "sha256:50b91dfbb6bb9d39095786ea250f89f0a6b520d1ff1933b6b00949355a4abe11",
+  "policy_fingerprint": "sha256:2e02fe1c1919de94a47a99164c962683a934c73ca5bb30bec62384f7b17fe742",
   "manifest_fingerprints": {
-    "owner_map": "sha256:dd9354ffa50a3519e99fc8092ee66ae201b44041c45395aa369230bc2905b3bf",
-    "test_map": "sha256:cfafc399780a6e31f7e19bafc5192751ff2acabc1161e93672705b97405c23d2",
-    "generated_zones": "sha256:4abfb477fffea6a8188770acedaa56ead313947c05c107b74a5644345354723e",
-    "boundaries": "sha256:2a2cd2519c7873fb9dd1f7421225441e47f9aea1e38d1e48e8a4979bc63ea37c",
-    "proof_lanes": "sha256:93f0fb25b35cda8ac7f89b97d578749c3dcca83d92605ae9abfea1c4f6b15293",
+    "owner_map": "sha256:f9d4b77498e26055717b5605e735deff86a6eca80daa4adcaceaa14dda0b9e39",
+    "test_map": "sha256:a075ce1906ec5b0bbd45c88ebdace15dd5e1e535f244646d77c2426958e7072b",
+    "generated_zones": "sha256:d2532f43a83ae3354aaf6f9a0da7d04f9da73155a8c16eeb4f90ecd646f0d1a2",
+    "boundaries": "sha256:2484a7c19b3a44402c72081e2e6bcf0d74bcc1125d073f07a7392c250068b581",
+    "proof_lanes": "sha256:814bb136a5b3156828133b2ea84b438315c1347841369fa5eb5c067daf66a067",
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": true,
-  "generated_at": "1781223457",
+  "generated_at": "1781228446",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -25,23 +25,23 @@
   "conformance_decision": "pass",
   "conformance_blockers": [],
   "repo": ".",
-  "run_id": "1781223457",
-  "started_at": "1781223457",
-  "elapsed_ms": 256,
+  "run_id": "1781228446",
+  "started_at": "1781228446",
+  "elapsed_ms": 1057,
   "scope": {
     "mode": "full",
     "paths": []
   },
-  "score": 86,
-  "raw_score": 86,
+  "score": 85,
+  "raw_score": 85,
   "decision": {
     "status": "advisory",
     "minimum_score": 85,
     "passed": true,
     "hard_findings": 0,
-    "soft_findings": 3,
+    "soft_findings": 7,
     "ratchet": {
-      "baseline_score": 86,
+      "baseline_score": 85,
       "allowed_drop": 0,
       "passed": true,
       "score_delta": 0,
@@ -54,7 +54,7 @@
     }
   },
   "git": {
-    "head": "2a74c5c",
+    "head": "638db58",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -63,14 +63,8 @@
   "policy": {
     "path": "./agent/audit-policy.toml",
     "minimum_score": 85,
-    "fail_on": [
-      "critical",
-      "high"
-    ],
-    "advisory_on": [
-      "medium",
-      "low"
-    ],
+    "fail_on": [],
+    "advisory_on": [],
     "mode": "advisory",
     "standard_version": "0.9.0",
     "auditor_version": "1.6.10",
@@ -276,29 +270,25 @@
         "owner map present",
         "test/proof routing map present",
         "local `AGENTS.md` file(s)",
-        "reference-profile cell `domain` is canonical",
-        "reference-profile cell `domain` has local AGENTS.md guidance",
-        "reference-profile cell `contracts` is canonical",
-        "reference-profile cell `contracts` has local AGENTS.md guidance",
         "reference-profile cell `db` is canonical",
-        "reference-profile cell `db` has local AGENTS.md guidance",
         "reference-profile cell `ops` is canonical",
         "reference-profile cell `ops` has local AGENTS.md guidance",
         "root `README.md` routes to workspace layout",
         "owner map covers audited paths",
         "test map covers audited paths"
       ],
-      "notes": []
+      "notes": [
+        "reference-profile cell `db` lacks local AGENTS.md guidance"
+      ]
     },
     {
       "name": "Contract and boundary integrity",
       "weight": 13,
-      "score": 98,
-      "weighted_points": 12.74,
+      "score": 88,
+      "weighted_points": 11.44,
       "evidence": [
         "contract surface found",
         "generated contract artifacts found",
-        "polyglot boundary layout present",
         "boundary manifest present",
         "Rust typed boundary helpers found",
         "all contract sources have generated zone entries"
@@ -313,7 +303,6 @@
       "evidence": [
         "one-command setup/validation lane found",
         "deterministic fast lane found",
-        "test runner present in automation surface",
         "GitHub workflow files present",
         "test/proof routing map present",
         "jankurai audit lane found in CI",
@@ -336,7 +325,7 @@
         "workflow linting tooling found",
         "security lane present",
         "agent-readiness audit gate found in CI",
-        "rust bad-behavior advisory signals: 1",
+        "rust bad-behavior advisory signals: 148",
         "secret scanning command is operational"
       ],
       "notes": []
@@ -344,13 +333,13 @@
     {
       "name": "Code shape and semantic surface",
       "weight": 12,
-      "score": 90,
-      "weighted_points": 10.8,
+      "score": 80,
+      "weighted_points": 9.6,
       "evidence": [
-        "largest authored code file: crates/domain/src/lib.rs (57 LOC)",
-        "copy-code advisory classes found: 1 (advisory only, no score impact)",
-        "authored code stays below hard LOC limits with no shape markers",
-        "rust bad-behavior advisory signals: 1",
+        "largest authored code file: crates/zyal-supervisor/src/planner.rs (393 LOC)",
+        "most code files stay under 300 LOC",
+        "copy-code advisory classes found: 5 (advisory only, no score impact)",
+        "rust bad-behavior advisory signals: 148",
         "no hard bad-behavior findings across detector-backed language families"
       ],
       "notes": []
@@ -358,29 +347,33 @@
     {
       "name": "Data truth and workflow safety",
       "weight": 8,
-      "score": 85,
-      "weighted_points": 6.8,
+      "score": 95,
+      "weighted_points": 7.6,
       "evidence": [
         "database surface present",
         "structured db boundary manifest present",
         "db boundary routes roots, migrations, and constraints",
-        "migration directory present"
+        "migration directory present",
+        "constraint or RLS language found"
       ],
       "notes": []
     },
     {
       "name": "Observability and repair evidence",
       "weight": 8,
-      "score": 81,
-      "weighted_points": 6.48,
+      "score": 88,
+      "weighted_points": 7.04,
       "evidence": [
+        "observability libraries or patterns found",
         "ops/observability directory present",
         "repair receipts or raw artifact language found",
         "agent-friendly exception pattern found",
         "repair-hint and receipt convention are documented",
         "repair receipt guidance is documented"
       ],
-      "notes": []
+      "notes": [
+        "free-form logging appears in scope"
+      ]
     },
     {
       "name": "Context economy and agent instructions",
@@ -400,12 +393,12 @@
     {
       "name": "Jankurai tool adoption and CI replacement",
       "weight": 7,
-      "score": 17,
-      "weighted_points": 1.19,
+      "score": 25,
+      "weighted_points": 1.75,
       "evidence": [
         "control-plane files present",
-        "applicable=15",
-        "configured=5",
+        "applicable=16",
+        "configured=12",
         "ci_evidence=0",
         "artifact_verified=0"
       ],
@@ -431,14 +424,11 @@
     {
       "name": "Build speed signals",
       "weight": 4,
-      "score": 80,
-      "weighted_points": 3.2,
+      "score": 50,
+      "weighted_points": 2.0,
       "evidence": [
         "build acceleration markers found",
-        "targeted test/build commands found",
-        "locked dependency graph present",
-        "CI cache hint found",
-        "explicit cache marker plus narrow per-package target found"
+        "locked dependency graph present"
       ],
       "notes": []
     }
@@ -449,6 +439,7 @@
     "missing_categories": [],
     "evidence": {
       "accessibility": [
+        ".jankurai/repo-score.json",
         "agent/repo-score.json",
         "agent/repo-score.md"
       ],
@@ -463,6 +454,7 @@
       "layout_stability": [],
       "playwright_visual": [],
       "storybook": [
+        ".jankurai/repo-score.json",
         "agent/repo-score.json"
       ],
       "visual_review": []
@@ -470,8 +462,8 @@
   },
   "tool_adoption": {
     "control_plane_present": true,
-    "applicable_count": 15,
-    "configured_count": 5,
+    "applicable_count": 16,
+    "configured_count": 12,
     "ci_evidence_count": 0,
     "artifact_verified_count": 0,
     "replaced_count": 0,
@@ -479,7 +471,7 @@
       {
         "id": "audit-ci",
         "category": "audit",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
         "status": "configured",
         "replaced_tools": [
@@ -487,7 +479,7 @@
           "ad hoc score gates"
         ],
         "evidence": [
-          "mode=auto",
+          "mode=advisory",
           "tool-adoption config entry present"
         ],
         "missing": [
@@ -503,7 +495,7 @@
       {
         "id": "proof-routing",
         "category": "proof",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
         "status": "configured",
         "replaced_tools": [
@@ -511,7 +503,7 @@
           "manual proof receipts"
         ],
         "evidence": [
-          "mode=auto",
+          "mode=advisory",
           "tool-adoption config entry present"
         ],
         "missing": [
@@ -530,16 +522,16 @@
         "category": "proof",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual changed-surface routing",
           "ad hoc proof obligation lists"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai proofbind verify . --changed-from origin/main",
@@ -554,16 +546,16 @@
         "category": "proof",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "line-only coverage review",
           "manual in-diff mutation review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai proofmark rust . --obligations target/jankurai/proofbind/obligations.json",
@@ -600,7 +592,7 @@
       {
         "id": "security",
         "category": "security",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
         "status": "configured",
         "replaced_tools": [
@@ -609,7 +601,7 @@
           "SBOM/provenance"
         ],
         "evidence": [
-          "mode=auto",
+          "mode=advisory",
           "tool-adoption config entry present"
         ],
         "missing": [
@@ -624,19 +616,19 @@
       {
         "id": "ci-bad-behavior",
         "category": "security",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "mutable workflow refs",
           "secret echo/debug workflow checks",
           "non-blocking security scans"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=advisory",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "cargo test -p jankurai --test language_bad_behavior",
@@ -648,19 +640,19 @@
       {
         "id": "git-bad-behavior",
         "category": "audit",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "destructive git automation",
           "force-push release scripts",
           "hidden stash-based state"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=advisory",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "cargo test -p jankurai --test language_bad_behavior",
@@ -674,17 +666,17 @@
         "category": "release",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual release checklist",
           "ad hoc tag and artifact review",
           "manual provenance review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "cargo test -p jankurai --test language_bad_behavior",
@@ -718,15 +710,18 @@
         "id": "db-migration-analyze",
         "category": "db",
         "mode": "auto",
-        "applicable": false,
-        "status": "not_applicable",
+        "applicable": true,
+        "status": "missing",
         "replaced_tools": [
           "manual migration review"
         ],
         "evidence": [
           "mode=auto"
         ],
-        "missing": [],
+        "missing": [
+          "agent/tool-adoption.toml entry",
+          "CI command evidence"
+        ],
         "local_command": "jankurai migrate . --analyze --json target/jankurai/migration-report.json",
         "ci_command": "jankurai migrate . --analyze --json target/jankurai/migration-report.json",
         "artifact_paths": [
@@ -738,16 +733,16 @@
         "category": "contract",
         "mode": "auto",
         "applicable": true,
-        "status": "configured",
+        "status": "missing",
         "replaced_tools": [
           "handwritten contract drift checks",
           "openapi diff"
         ],
         "evidence": [
-          "mode=auto",
-          "tool-adoption config entry present"
+          "mode=auto"
         ],
         "missing": [
+          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -866,17 +861,17 @@
       {
         "id": "agent-tool-supply",
         "category": "security",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual MCP/tool trust review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=advisory",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -891,15 +886,15 @@
         "category": "release",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual launch checklist"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -914,15 +909,15 @@
         "category": "release",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual spend review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -934,7 +929,7 @@
       }
     ],
     "evidence": {
-      "applicable_count": 15,
+      "applicable_count": 16,
       "applicable_tools": [
         "audit-ci",
         "proof-routing",
@@ -945,6 +940,7 @@
         "ci-bad-behavior",
         "git-bad-behavior",
         "release-bad-behavior",
+        "db-migration-analyze",
         "contract-drift",
         "rust-witness",
         "authz-matrix",
@@ -957,13 +953,20 @@
       "ci_evidence_count": 0,
       "ci_evidence_tools": [],
       "config_present": true,
-      "configured_count": 5,
+      "configured_count": 12,
       "configured_tools": [
         "audit-ci",
         "proof-routing",
+        "proofbind",
+        "proofmark-rust",
         "security",
-        "contract-drift",
-        "rust-witness"
+        "ci-bad-behavior",
+        "git-bad-behavior",
+        "release-bad-behavior",
+        "rust-witness",
+        "agent-tool-supply",
+        "release-readiness",
+        "cost-budget"
       ],
       "control_plane_present": true
     },
@@ -977,6 +980,7 @@
       "ci-bad-behavior",
       "git-bad-behavior",
       "release-bad-behavior",
+      "db-migration-analyze",
       "contract-drift",
       "rust-witness",
       "authz-matrix",
@@ -992,7 +996,7 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-12T00:17:37.595182273+00:00",
+    "generated_at": "2026-06-12T01:40:45.355472185+00:00",
     "repo": ".",
     "auditor_version": "1.6.10",
     "status": "review",
@@ -1030,61 +1034,210 @@
       ]
     },
     "summary": {
-      "files_scanned": 58,
-      "files_considered": 2,
-      "active_files": 2,
+      "files_scanned": 236,
+      "files_considered": 44,
+      "active_files": 44,
       "exact_file_classes": 0,
       "hard_classes": 0,
-      "warning_classes": 1,
+      "warning_classes": 5,
       "hard_instances": 0,
-      "warning_instances": 3,
-      "duplicate_lines": 1,
-      "duplicate_tokens": 2,
-      "duplicate_bytes": 20,
-      "total_redundant_lines": 2,
-      "total_redundant_tokens": 4,
-      "total_redundant_bytes": 40
+      "warning_instances": 12,
+      "duplicate_lines": 14,
+      "duplicate_tokens": 25,
+      "duplicate_bytes": 267,
+      "total_redundant_lines": 16,
+      "total_redundant_tokens": 28,
+      "total_redundant_bytes": 303
     },
     "classes": [
       {
-        "id": "copy-code-body-rust-0a76d27a920f262f",
+        "id": "copy-code-unit-rust-490c7d8dce1a397c",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "exit_code",
+        "duplicate_lines": 7,
+        "duplicate_tokens": 7,
+        "duplicate_bytes": 99,
+        "instance_count": 2,
+        "total_redundant_lines": 7,
+        "total_redundant_tokens": 7,
+        "total_redundant_bytes": 99,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "d53fab64a1a48ae3",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/zyalc/src/live_audit/report.rs",
+            "language": "rust",
+            "start_line": 20,
+            "end_line": 27,
+            "unit_name": "exit_code"
+          },
+          {
+            "path": "crates/zyalc/src/replay_verify.rs",
+            "language": "rust",
+            "start_line": 54,
+            "end_line": 61,
+            "unit_name": "exit_code"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-unit-rust-ae1f59cd9d435830",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "sha256_hex",
+        "duplicate_lines": 4,
+        "duplicate_tokens": 12,
+        "duplicate_bytes": 102,
+        "instance_count": 2,
+        "total_redundant_lines": 4,
+        "total_redundant_tokens": 12,
+        "total_redundant_bytes": 102,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "510f625d8d90825e",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/zyalc/src/live_audit/tests.rs",
+            "language": "rust",
+            "start_line": 10,
+            "end_line": 14,
+            "unit_name": "sha256_hex"
+          },
+          {
+            "path": "crates/zyalc/src/replay_verify.rs",
+            "language": "rust",
+            "start_line": 300,
+            "end_line": 304,
+            "unit_name": "sha256_hex"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-288f2d33c4682e4a",
         "kind": "exact_unit_different_name",
         "severity": "warning",
         "confidence": "medium",
         "language": "rust",
         "duplicate_lines": 1,
         "duplicate_tokens": 2,
-        "duplicate_bytes": 20,
+        "duplicate_bytes": 17,
         "instance_count": 3,
         "total_redundant_lines": 2,
         "total_redundant_tokens": 4,
-        "total_redundant_bytes": 40,
+        "total_redundant_bytes": 34,
         "effective_severity": "warning",
         "hard_fail": false,
-        "fingerprint": "bcf83229c5e78979",
+        "fingerprint": "24dcca92daef9d97",
         "reason": "same body appears under different names across files",
         "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
         "instances": [
           {
-            "path": "crates/domain/src/lib.rs",
+            "path": "crates/zyalc/src/runbook_lint/query.rs",
             "language": "rust",
-            "start_line": 24,
-            "end_line": 25,
-            "unit_name": "repair_hint"
+            "start_line": 70,
+            "end_line": 71,
+            "unit_name": "collect_values_for_key"
           },
           {
-            "path": "crates/domain/src/lib.rs",
+            "path": "crates/zyalc/src/runbook_lint/query.rs",
             "language": "rust",
-            "start_line": 33,
-            "end_line": 34,
-            "unit_name": "common_fixes"
+            "start_line": 125,
+            "end_line": 126,
+            "unit_name": "yaml_usize"
           },
           {
-            "path": "crates/domain/src/lib.rs",
+            "path": "crates/zyalc/src/runbook_lint/query.rs",
             "language": "rust",
-            "start_line": 50,
-            "end_line": 51,
-            "unit_name": "fmt"
+            "start_line": 133,
+            "end_line": 134,
+            "unit_name": "yaml_f64"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-e84266e9b6b27597",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 1,
+        "duplicate_bytes": 19,
+        "instance_count": 3,
+        "total_redundant_lines": 2,
+        "total_redundant_tokens": 2,
+        "total_redundant_bytes": 38,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "63b4774842bc2d6c",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/zyal-core/src/forbidden.rs",
+            "language": "rust",
+            "start_line": 107,
+            "end_line": 108,
+            "unit_name": "detects_artifact_shape_marker"
+          },
+          {
+            "path": "crates/zyal-core/src/forbidden.rs",
+            "language": "rust",
+            "start_line": 115,
+            "end_line": 116,
+            "unit_name": "detects_credential_leakage"
+          },
+          {
+            "path": "crates/zyal-core/src/forbidden.rs",
+            "language": "rust",
+            "start_line": 137,
+            "end_line": 138,
+            "unit_name": "clean_text_returns_none"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-b5ee8c1a7fac7307",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 3,
+        "duplicate_bytes": 30,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 3,
+        "total_redundant_bytes": 30,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "78a7bdfacd2757ec",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/zyalc/src/compile/validation.rs",
+            "language": "rust",
+            "start_line": 218,
+            "end_line": 219,
+            "unit_name": "require_map"
+          },
+          {
+            "path": "crates/zyalc/src/compile/validation.rs",
+            "language": "rust",
+            "start_line": 224,
+            "end_line": 225,
+            "unit_name": "require_seq"
           }
         ]
       }
@@ -1096,10 +1249,10 @@
     ]
   },
   "profile_structure": {
-    "applicable_count": 4,
-    "canonical_count": 4,
+    "applicable_count": 2,
+    "canonical_count": 2,
     "noncanonical_count": 0,
-    "guidance_missing_count": 0,
+    "guidance_missing_count": 1,
     "cells": [
       {
         "id": "web",
@@ -1136,20 +1289,18 @@
       },
       {
         "id": "domain",
-        "applicable": true,
-        "status": "canonical",
+        "applicable": false,
+        "status": "not_applicable",
         "canonical_path": "crates/domain/",
-        "detected_paths": [
-          "crates/domain"
-        ],
+        "detected_paths": [],
         "aliases": [
           "domain/",
           "core/"
         ],
-        "guidance_status": "present",
+        "guidance_status": "not_required",
         "owner": "crates/domain",
         "proof_lane": "unit / property tests",
-        "agent_fix": "keep `crates/domain/AGENTS.md` aligned with owns / forbidden / proof lane guidance"
+        "agent_fix": "no action"
       },
       {
         "id": "application",
@@ -1202,22 +1353,20 @@
       },
       {
         "id": "contracts",
-        "applicable": true,
-        "status": "canonical",
+        "applicable": false,
+        "status": "not_applicable",
         "canonical_path": "contracts/",
-        "detected_paths": [
-          "contracts"
-        ],
+        "detected_paths": [],
         "aliases": [
           "openapi/",
           "protobuf/",
           "json-schema/",
           "generated/"
         ],
-        "guidance_status": "present",
+        "guidance_status": "not_required",
         "owner": "contracts",
         "proof_lane": "generation / drift checks",
-        "agent_fix": "keep `contracts/AGENTS.md` aligned with owns / forbidden / proof lane guidance"
+        "agent_fix": "no action"
       },
       {
         "id": "db",
@@ -1232,10 +1381,10 @@
           "constraints/",
           "sql/"
         ],
-        "guidance_status": "present",
+        "guidance_status": "missing",
         "owner": "db",
         "proof_lane": "migration / constraint tests",
-        "agent_fix": "keep `db/AGENTS.md` aligned with owns / forbidden / proof lane guidance"
+        "agent_fix": "add `db/AGENTS.md` with owns / forbidden / proof lane guidance"
       },
       {
         "id": "python-ai",
@@ -1280,33 +1429,15 @@
       }
     ],
     "evidence": {
-      "applicable_count": 4,
-      "canonical_count": 4,
+      "applicable_count": 2,
+      "canonical_count": 2,
       "detected_cells": [
-        {
-          "canonical_path": "crates/domain/",
-          "detected_paths": [
-            "crates/domain"
-          ],
-          "guidance_status": "present",
-          "id": "domain",
-          "status": "canonical"
-        },
-        {
-          "canonical_path": "contracts/",
-          "detected_paths": [
-            "contracts"
-          ],
-          "guidance_status": "present",
-          "id": "contracts",
-          "status": "canonical"
-        },
         {
           "canonical_path": "db/",
           "detected_paths": [
             "db"
           ],
-          "guidance_status": "present",
+          "guidance_status": "missing",
           "id": "db",
           "status": "canonical"
         },
@@ -1322,11 +1453,35 @@
           "status": "canonical"
         }
       ],
-      "guidance_missing_count": 0,
+      "guidance_missing_count": 1,
       "noncanonical_count": 0
     }
   },
   "findings": [
+    {
+      "severity": "medium",
+      "category": "shape",
+      "path": ".",
+      "problem": "`Code shape and semantic surface` scored 80 below the standard floor of 85",
+      "agent_fix": "split large or ambiguous authored code into smaller semantic modules with focused tests",
+      "evidence": [
+        "largest authored code file: crates/zyal-supervisor/src/planner.rs (393 LOC)",
+        "most code files stay under 300 LOC",
+        "copy-code advisory classes found: 5 (advisory only, no score impact)",
+        "rust bad-behavior advisory signals: 148"
+      ],
+      "check_id": "HLT-001-DEAD-MARKER:shape",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "repository-scan",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:0cac0dbf73260b8466ed1577a923aaf1cbd0907a70f0539afd934faefd8a2e95",
+      "rule_id": "HLT-001-DEAD-MARKER",
+      "tlr": "Entropy",
+      "lane": "fast",
+      "docs_url": "docs/audit-rubric.md#future-hostile-language-rule",
+      "owner": "tools"
+    },
     {
       "severity": "medium",
       "category": "security",
@@ -1349,77 +1504,179 @@
       "tlr": "Security, secrets, agency",
       "lane": "security",
       "docs_url": "docs/audit-rubric.md#top-level-risk-mapping",
-      "owner": "ops"
+      "owner": "ci-release"
     },
     {
       "severity": "medium",
       "category": "proof",
       "path": "Justfile",
-      "problem": "`Build speed signals` scored 80 below the standard floor of 85",
+      "problem": "`Build speed signals` scored 50 below the standard floor of 85",
       "agent_fix": "add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration",
       "evidence": [
         "build acceleration markers found",
-        "targeted test/build commands found",
-        "locked dependency graph present",
-        "CI cache hint found"
+        "locked dependency graph present"
       ],
       "check_id": "HLT-018-PERF-CONCURRENCY-DRIFT:proof",
       "hardness": "soft",
       "confidence": 0.76,
       "evidence_kind": "repository-scan",
       "rerun_command": "just fast",
-      "fingerprint": "sha256:2f2531223d7f7036c20d44b58cd52e64aa53ffd6cb85e01e541c1feff0c09cb2",
+      "fingerprint": "sha256:e0640a7b56e3471c83bc85d24ac89f5e149350a88408aaa784003935c3650817",
       "rule_id": "HLT-018-PERF-CONCURRENCY-DRIFT",
       "tlr": "Verification",
       "lane": "fast",
       "docs_url": "docs/testing.md",
-      "owner": "workspace"
+      "owner": "ci-release"
     },
     {
       "severity": "medium",
-      "category": "observability",
-      "path": "docs/testing.md",
-      "problem": "`Observability and repair evidence` scored 81 below the standard floor of 85",
-      "agent_fix": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
+      "category": "context",
+      "path": "db/",
+      "problem": "reference-profile cell `db` lacks local AGENTS.md guidance",
+      "agent_fix": "add `db/AGENTS.md` with owns / forbidden / proof lane guidance",
       "evidence": [
-        "ops/observability directory present",
-        "repair receipts or raw artifact language found",
-        "agent-friendly exception pattern found",
-        "repair-hint and receipt convention are documented"
+        "canonical_path=db/",
+        "detected_paths=db",
+        "guidance_status=missing",
+        "owner=db",
+        "proof_lane=migration / constraint tests"
       ],
-      "check_id": "HLT-017-OPAQUE-OBSERVABILITY:observability",
+      "check_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP:context",
+      "hardness": "soft",
+      "confidence": 0.88,
+      "evidence_kind": "repository-scan",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:6135e5d13eb5b4fe2b2a0e399b79552b144c635bdfaeebdbda66bf1289eae38a",
+      "rule_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP",
+      "tlr": "Context/setup",
+      "lane": "fast",
+      "docs_url": "docs/audit-rubric.md#required-shape",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260522120000_zyal_port_workflow/migration.sql",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260522120000_zyal_port_workflow/migration.sql` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260522120000_zyal_port_workflow/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260522120000_zyal_port_workflow/migration.sql` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
       "hardness": "soft",
       "confidence": 0.76,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just score",
-      "fingerprint": "sha256:32a557e34c3317159b29be5db73dbff23f456d7ff2cff22b9363c020f56a593c",
-      "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
-      "tlr": "Repair",
-      "lane": "observability",
-      "docs_url": "agent/JANKURAI_STANDARD.md#repair-receipts",
-      "owner": "standard"
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:c87f8054e938828954e798f47452ca285cc57d9d7c5f01c78fc5835efb898973",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:849e260fc6c808f146d4990bebdd37181bc531b9c9a84f03d9fe8d7d5f045d49",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/README.md",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/README.md` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/README.md` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/README.md` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:5d2fd628372810295d0ae592c0e855a290baacbccc16ee8f140e74b71231a186",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
     }
   ],
   "agent_fix_queue": [
+    {
+      "path": "db/migrations/20260522120000_zyal_port_workflow/migration.sql",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260522120000_zyal_port_workflow/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260522120000_zyal_port_workflow/migration.sql` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260522130000_zyal_advanced_reasoning/migration.sql` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/README.md",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/README.md` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/README.md` instead of a regeneration"
+    },
     {
       "path": "Justfile",
       "priority": "medium",
       "rule_id": "HLT-018-PERF-CONCURRENCY-DRIFT",
       "tlr": "Verification",
       "lane": "fast",
-      "owner": "workspace",
+      "owner": "ci-release",
       "task": "add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration",
-      "why": "`Build speed signals` scored 80 below the standard floor of 85"
+      "why": "`Build speed signals` scored 50 below the standard floor of 85"
     },
     {
-      "path": "docs/testing.md",
+      "path": "db/",
       "priority": "medium",
-      "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
-      "tlr": "Repair",
-      "lane": "observability",
-      "owner": "standard",
-      "task": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
-      "why": "`Observability and repair evidence` scored 81 below the standard floor of 85"
+      "rule_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP",
+      "tlr": "Context/setup",
+      "lane": "fast",
+      "owner": "data",
+      "task": "add `db/AGENTS.md` with owns / forbidden / proof lane guidance",
+      "why": "reference-profile cell `db` lacks local AGENTS.md guidance"
+    },
+    {
+      "path": ".",
+      "priority": "medium",
+      "rule_id": "HLT-001-DEAD-MARKER",
+      "tlr": "Entropy",
+      "lane": "fast",
+      "owner": "tools",
+      "task": "split large or ambiguous authored code into smaller semantic modules with focused tests",
+      "why": "`Code shape and semantic surface` scored 80 below the standard floor of 85"
     },
     {
       "path": ".github/workflows/jankurai.yml",
@@ -1427,7 +1684,7 @@
       "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
       "tlr": "Security, secrets, agency",
       "lane": "security",
-      "owner": "ops",
+      "owner": "ci-release",
       "task": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
       "why": "`Security and supply-chain posture` scored 80 below the standard floor of 85"
     }
