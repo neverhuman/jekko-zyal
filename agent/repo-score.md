@@ -7,9 +7,9 @@
 - Target stack ID: `rust-ts-vite-react-postgres-bounded-python`
 - Target stack: `Rust core + TypeScript/React/Vite + PostgreSQL + generated contracts + exception-only Python AI/data service`
 - Repo: `.`
-- Run ID: `1781216049`
-- Started at: `1781216049`
-- Elapsed: `58` ms
+- Run ID: `1781223457`
+- Started at: `1781223457`
+- Elapsed: `256` ms
 - Scope: `full`
 - Raw score: `86`
 - Final score: `86`

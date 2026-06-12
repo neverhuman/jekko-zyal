@@ -1,7 +1,7 @@
 {
-  "report_fingerprint": "sha256:911d95bd6d346b7160f9a40f5cb23df3dda2b9fc8d127e407bba15650a97e75b",
-  "input_fingerprint": "sha256:2a87f9a7adf3fd84ea4eca42be7ab4b9c3be387232e487d178747f2bb08cb69b",
-  "policy_fingerprint": "sha256:93b49ac0ba1aa78be3f9054b8f3c2e8c12e4a9ce4fd495fa425ae92f1b1a30d9",
+  "report_fingerprint": "sha256:2e5816ea7ab021ea190ab31b996343c33e00a90790ce70ca12d5163aecedd4db",
+  "input_fingerprint": "sha256:2c60bede1fba67f1e5992c55ca107beef67031999b6660c525bbf7e6ef771fbd",
+  "policy_fingerprint": "sha256:d3d4e9216bf89c824b97191fc7df61ec421867dd5fd0d7a6c3fb33527d0b403a",
   "manifest_fingerprints": {
     "owner_map": "sha256:dd9354ffa50a3519e99fc8092ee66ae201b44041c45395aa369230bc2905b3bf",
     "test_map": "sha256:cfafc399780a6e31f7e19bafc5192751ff2acabc1161e93672705b97405c23d2",
@@ -11,7 +11,7 @@
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": true,
-  "generated_at": "1781216049",
+  "generated_at": "1781223457",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -25,9 +25,9 @@
   "conformance_decision": "pass",
   "conformance_blockers": [],
   "repo": ".",
-  "run_id": "1781216049",
-  "started_at": "1781216049",
-  "elapsed_ms": 58,
+  "run_id": "1781223457",
+  "started_at": "1781223457",
+  "elapsed_ms": 256,
   "scope": {
     "mode": "full",
     "paths": []
@@ -54,7 +54,7 @@
     }
   },
   "git": {
-    "head": "a8ff033",
+    "head": "2a74c5c",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -448,7 +448,10 @@
     "has_rendered_ux_lane": true,
     "missing_categories": [],
     "evidence": {
-      "accessibility": [],
+      "accessibility": [
+        "agent/repo-score.json",
+        "agent/repo-score.md"
+      ],
       "api_mocks": [],
       "artifact_backed_proof": [
         "agent/ux-qa.toml"
@@ -459,7 +462,9 @@
       ],
       "layout_stability": [],
       "playwright_visual": [],
-      "storybook": [],
+      "storybook": [
+        "agent/repo-score.json"
+      ],
       "visual_review": []
     }
   },
@@ -987,7 +992,7 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-11T22:14:09.927362481+00:00",
+    "generated_at": "2026-06-12T00:17:37.595182273+00:00",
     "repo": ".",
     "auditor_version": "1.6.10",
     "status": "review",
