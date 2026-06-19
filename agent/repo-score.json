@@ -1,17 +1,17 @@
 {
-  "report_fingerprint": "sha256:911d95bd6d346b7160f9a40f5cb23df3dda2b9fc8d127e407bba15650a97e75b",
-  "input_fingerprint": "sha256:2a87f9a7adf3fd84ea4eca42be7ab4b9c3be387232e487d178747f2bb08cb69b",
+  "report_fingerprint": "sha256:76c1e3d1c46229aa21f9c9ee1d70adaf663c6e394696583d87e00cb6eb88fc6d",
+  "input_fingerprint": "sha256:b33e25a9615c1de3c31a24f146b1ccaa66c38b303adc6c00323c574037f4332f",
   "policy_fingerprint": "sha256:93b49ac0ba1aa78be3f9054b8f3c2e8c12e4a9ce4fd495fa425ae92f1b1a30d9",
   "manifest_fingerprints": {
-    "owner_map": "sha256:dd9354ffa50a3519e99fc8092ee66ae201b44041c45395aa369230bc2905b3bf",
-    "test_map": "sha256:cfafc399780a6e31f7e19bafc5192751ff2acabc1161e93672705b97405c23d2",
+    "owner_map": "sha256:76ce3269b34735cd0190a13645c536f253577319564fad2cd79b26b6ef51ed7b",
+    "test_map": "sha256:5855a5e9831141948c162da6ccce061532f4157e56080ead1a51673b99f7e665",
     "generated_zones": "sha256:4abfb477fffea6a8188770acedaa56ead313947c05c107b74a5644345354723e",
     "boundaries": "sha256:2a2cd2519c7873fb9dd1f7421225441e47f9aea1e38d1e48e8a4979bc63ea37c",
     "proof_lanes": "sha256:93f0fb25b35cda8ac7f89b97d578749c3dcca83d92605ae9abfea1c4f6b15293",
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": true,
-  "generated_at": "1781216049",
+  "generated_at": "1781827539",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -25,15 +25,15 @@
   "conformance_decision": "pass",
   "conformance_blockers": [],
   "repo": ".",
-  "run_id": "1781216049",
-  "started_at": "1781216049",
-  "elapsed_ms": 58,
+  "run_id": "1781827539",
+  "started_at": "1781827539",
+  "elapsed_ms": 363,
   "scope": {
     "mode": "full",
     "paths": []
   },
-  "score": 86,
-  "raw_score": 86,
+  "score": 85,
+  "raw_score": 85,
   "decision": {
     "status": "advisory",
     "minimum_score": 85,
@@ -41,7 +41,7 @@
     "hard_findings": 0,
     "soft_findings": 3,
     "ratchet": {
-      "baseline_score": 86,
+      "baseline_score": 85,
       "allowed_drop": 0,
       "passed": true,
       "score_delta": 0,
@@ -54,7 +54,7 @@
     }
   },
   "git": {
-    "head": "a8ff033",
+    "head": "2a74c5c",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -286,7 +286,8 @@
         "reference-profile cell `ops` has local AGENTS.md guidance",
         "root `README.md` routes to workspace layout",
         "owner map covers audited paths",
-        "test map covers audited paths"
+        "test map covers audited paths",
+        "authored code file exceeds 500 LOC"
       ],
       "notes": []
     },
@@ -336,7 +337,7 @@
         "workflow linting tooling found",
         "security lane present",
         "agent-readiness audit gate found in CI",
-        "rust bad-behavior advisory signals: 1",
+        "rust bad-behavior advisory signals: 19",
         "secret scanning command is operational"
       ],
       "notes": []
@@ -344,13 +345,14 @@
     {
       "name": "Code shape and semantic surface",
       "weight": 12,
-      "score": 90,
-      "weighted_points": 10.8,
+      "score": 65,
+      "weighted_points": 7.8,
       "evidence": [
-        "largest authored code file: crates/domain/src/lib.rs (57 LOC)",
-        "copy-code advisory classes found: 1 (advisory only, no score impact)",
-        "authored code stays below hard LOC limits with no shape markers",
-        "rust bad-behavior advisory signals: 1",
+        "largest authored code file: crates/paper-builder/src/lib.rs (668 LOC)",
+        "code file exceeds 500 LOC",
+        "most code files stay under 300 LOC",
+        "copy-code advisory classes found: 2 (advisory only, no score impact)",
+        "rust bad-behavior advisory signals: 19",
         "no hard bad-behavior findings across detector-backed language families"
       ],
       "notes": []
@@ -371,9 +373,10 @@
     {
       "name": "Observability and repair evidence",
       "weight": 8,
-      "score": 81,
-      "weighted_points": 6.48,
+      "score": 96,
+      "weighted_points": 7.68,
       "evidence": [
+        "observability libraries or patterns found",
         "ops/observability directory present",
         "repair receipts or raw artifact language found",
         "agent-friendly exception pattern found",
@@ -448,7 +451,9 @@
     "has_rendered_ux_lane": true,
     "missing_categories": [],
     "evidence": {
-      "accessibility": [],
+      "accessibility": [
+        ".jankurai/repo-score.json"
+      ],
       "api_mocks": [],
       "artifact_backed_proof": [
         "agent/ux-qa.toml"
@@ -459,7 +464,9 @@
       ],
       "layout_stability": [],
       "playwright_visual": [],
-      "storybook": [],
+      "storybook": [
+        ".jankurai/repo-score.json"
+      ],
       "visual_review": []
     }
   },
@@ -987,7 +994,7 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-11T22:14:09.927362481+00:00",
+    "generated_at": "2026-06-19T00:05:39.263903596+00:00",
     "repo": ".",
     "auditor_version": "1.6.10",
     "status": "review",
@@ -1025,20 +1032,20 @@
       ]
     },
     "summary": {
-      "files_scanned": 58,
-      "files_considered": 2,
-      "active_files": 2,
+      "files_scanned": 83,
+      "files_considered": 9,
+      "active_files": 9,
       "exact_file_classes": 0,
       "hard_classes": 0,
-      "warning_classes": 1,
+      "warning_classes": 2,
       "hard_instances": 0,
-      "warning_instances": 3,
-      "duplicate_lines": 1,
-      "duplicate_tokens": 2,
-      "duplicate_bytes": 20,
-      "total_redundant_lines": 2,
-      "total_redundant_tokens": 4,
-      "total_redundant_bytes": 40
+      "warning_instances": 5,
+      "duplicate_lines": 2,
+      "duplicate_tokens": 4,
+      "duplicate_bytes": 43,
+      "total_redundant_lines": 3,
+      "total_redundant_tokens": 6,
+      "total_redundant_bytes": 63
     },
     "classes": [
       {
@@ -1080,6 +1087,41 @@
             "start_line": 50,
             "end_line": 51,
             "unit_name": "fmt"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-209fe80acd9398cf",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 2,
+        "duplicate_bytes": 23,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 2,
+        "total_redundant_bytes": 23,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "187b641ce5686aad",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/paper-builder/src/lib.rs",
+            "language": "rust",
+            "start_line": 610,
+            "end_line": 611,
+            "unit_name": "review_archive_allows_scoped_dirs_with_exact_top_level_files"
+          },
+          {
+            "path": "crates/paper-builder/src/lib.rs",
+            "language": "rust",
+            "start_line": 648,
+            "end_line": 649,
+            "unit_name": "review_archive_rejects_project_root_wrapper_folder"
           }
         ]
       }
@@ -1324,6 +1366,30 @@
   "findings": [
     {
       "severity": "medium",
+      "category": "shape",
+      "path": ".",
+      "problem": "`Code shape and semantic surface` scored 65 below the standard floor of 85",
+      "agent_fix": "split large or ambiguous authored code into smaller semantic modules with focused tests",
+      "evidence": [
+        "largest authored code file: crates/paper-builder/src/lib.rs (668 LOC)",
+        "code file exceeds 500 LOC",
+        "most code files stay under 300 LOC",
+        "copy-code advisory classes found: 2 (advisory only, no score impact)"
+      ],
+      "check_id": "HLT-001-DEAD-MARKER:shape",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "repository-scan",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:e1fe4a15717752fffab6442b98919473dfcb3b8b1aaf3271f3e3228d6a32973d",
+      "rule_id": "HLT-001-DEAD-MARKER",
+      "tlr": "Entropy",
+      "lane": "fast",
+      "docs_url": "docs/audit-rubric.md#future-hostile-language-rule",
+      "owner": "tools"
+    },
+    {
+      "severity": "medium",
       "category": "security",
       "path": ".github/workflows/jankurai.yml",
       "problem": "`Security and supply-chain posture` scored 80 below the standard floor of 85",
@@ -1369,30 +1435,6 @@
       "lane": "fast",
       "docs_url": "docs/testing.md",
       "owner": "workspace"
-    },
-    {
-      "severity": "medium",
-      "category": "observability",
-      "path": "docs/testing.md",
-      "problem": "`Observability and repair evidence` scored 81 below the standard floor of 85",
-      "agent_fix": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
-      "evidence": [
-        "ops/observability directory present",
-        "repair receipts or raw artifact language found",
-        "agent-friendly exception pattern found",
-        "repair-hint and receipt convention are documented"
-      ],
-      "check_id": "HLT-017-OPAQUE-OBSERVABILITY:observability",
-      "hardness": "soft",
-      "confidence": 0.76,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just score",
-      "fingerprint": "sha256:32a557e34c3317159b29be5db73dbff23f456d7ff2cff22b9363c020f56a593c",
-      "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
-      "tlr": "Repair",
-      "lane": "observability",
-      "docs_url": "agent/JANKURAI_STANDARD.md#repair-receipts",
-      "owner": "standard"
     }
   ],
   "agent_fix_queue": [
@@ -1407,14 +1449,14 @@
       "why": "`Build speed signals` scored 80 below the standard floor of 85"
     },
     {
-      "path": "docs/testing.md",
+      "path": ".",
       "priority": "medium",
-      "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
-      "tlr": "Repair",
-      "lane": "observability",
-      "owner": "standard",
-      "task": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
-      "why": "`Observability and repair evidence` scored 81 below the standard floor of 85"
+      "rule_id": "HLT-001-DEAD-MARKER",
+      "tlr": "Entropy",
+      "lane": "fast",
+      "owner": "tools",
+      "task": "split large or ambiguous authored code into smaller semantic modules with focused tests",
+      "why": "`Code shape and semantic surface` scored 65 below the standard floor of 85"
     },
     {
       "path": ".github/workflows/jankurai.yml",

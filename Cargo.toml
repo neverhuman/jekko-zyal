@@ -8,7 +8,7 @@ publish = false
 path = "src/lib.rs"
 
 [workspace]
-members = [".", "crates/domain"]
+members = [".", "crates/domain", "crates/patent-search", "crates/paper-builder"]
 
 [dev-dependencies]
 proptest = "1"

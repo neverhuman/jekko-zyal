@@ -1,0 +1,22 @@
+[package]
+name = "patent-search"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Patent + prior-art search providers for ZYAL research (PatentsView, EPO OPS, SerpAPI Google Patents, Lens.org). Self-contained; normalises every backend to a single PatentHit so the agent-search router can register them. Missing credentials => skip_with_receipt (offline/CI safe)."
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "gzip", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
