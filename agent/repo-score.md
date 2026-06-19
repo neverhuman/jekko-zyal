@@ -7,12 +7,12 @@
 - Target stack ID: `rust-ts-vite-react-postgres-bounded-python`
 - Target stack: `Rust core + TypeScript/React/Vite + PostgreSQL + generated contracts + exception-only Python AI/data service`
 - Repo: `.`
-- Run ID: `1781216049`
-- Started at: `1781216049`
-- Elapsed: `58` ms
+- Run ID: `1781827539`
+- Started at: `1781827539`
+- Elapsed: `363` ms
 - Scope: `full`
-- Raw score: `86`
-- Final score: `86`
+- Raw score: `85`
+- Final score: `85`
 - Decision: `advisory`
 - Minimum score: `85`
 - Caps applied: `none`
@@ -70,9 +70,9 @@
 
 ## Copy-Code Redundancy
 
-- Status: `review` hard=`0` warning=`1` files=`2`
+- Status: `review` hard=`0` warning=`2` files=`9`
 - Policy: min-lines=`10` min-tokens=`100` max-findings=`50` include-tests=`false` strict=`false`
-- Duplicate volume: lines=`1` tokens=`2` bytes=`20`
+- Duplicate volume: lines=`2` tokens=`4` bytes=`43`
 
 - Notes:
   - hard classes are limited to exact active-source file matches and substantial exact same-name units
@@ -82,6 +82,7 @@
 | Kind | Severity | Language | Lines | Tokens | Instances | Reason |
 | --- | --- | --- | ---: | ---: | --- | --- |
 | `ExactUnitDifferentName` | `Warning` | `rust` | 1 | 2 | `crates/domain/src/lib.rs:24-25, crates/domain/src/lib.rs:33-34, crates/domain/src/lib.rs:50-51` | `same body appears under different names across files` |
+| `ExactUnitDifferentName` | `Warning` | `rust` | 1 | 2 | `crates/paper-builder/src/lib.rs:610-611, crates/paper-builder/src/lib.rs:648-649` | `same body appears under different names across files` |
 
 ## Dimensions
 
@@ -91,9 +92,9 @@
 | Contract and boundary integrity | 13 | 98 | 12.74 | contract surface found; generated contract artifacts found |
 | Proof lanes and test routing | 12 | 100 | 12.00 | one-command setup/validation lane found; deterministic fast lane found |
 | Security and supply-chain posture | 12 | 80 | 9.60 | lockfile present; secret or dependency scan tooling found |
-| Code shape and semantic surface | 12 | 90 | 10.80 | largest authored code file: crates/domain/src/lib.rs (57 LOC); copy-code advisory classes found: 1 (advisory only, no score impact) |
+| Code shape and semantic surface | 12 | 65 | 7.80 | largest authored code file: crates/paper-builder/src/lib.rs (668 LOC); code file exceeds 500 LOC |
 | Data truth and workflow safety | 8 | 85 | 6.80 | database surface present; structured db boundary manifest present |
-| Observability and repair evidence | 8 | 81 | 6.48 | ops/observability directory present; repair receipts or raw artifact language found |
+| Observability and repair evidence | 8 | 96 | 7.68 | observability libraries or patterns found; ops/observability directory present |
 | Context economy and agent instructions | 7 | 93 | 6.51 | root `AGENTS.md` present; root `AGENTS.md` stays short |
 | Jankurai tool adoption and CI replacement | 7 | 17 | 1.19 | control-plane files present; applicable=15 |
 | Python containment and polyglot hygiene | 4 | 100 | 4.00 | no Python files in scope |
@@ -161,7 +162,17 @@ No audited runtime boundary reclassifications declared.
 
 ## Findings
 
-1. `medium` `security` `.github/workflows/jankurai.yml`
+1. `medium` `shape` `.`
+   Rule: `HLT-001-DEAD-MARKER`
+   Check: `HLT-001-DEAD-MARKER:shape` `soft` confidence `0.76`
+   Route: TLR `Entropy`, lane `fast`, owner `tools`
+   Docs: `docs/audit-rubric.md#future-hostile-language-rule`
+   Reason: `Code shape and semantic surface` scored 65 below the standard floor of 85
+   Fix: split large or ambiguous authored code into smaller semantic modules with focused tests
+   Rerun: `just fast`
+   Fingerprint: `sha256:e1fe4a15717752fffab6442b98919473dfcb3b8b1aaf3271f3e3228d6a32973d`
+   Evidence: largest authored code file: crates/paper-builder/src/lib.rs (668 LOC), code file exceeds 500 LOC, most code files stay under 300 LOC, copy-code advisory classes found: 2 (advisory only, no score impact)
+2. `medium` `security` `.github/workflows/jankurai.yml`
    Rule: `HLT-016-SUPPLY-CHAIN-DRIFT`
    Check: `HLT-016-SUPPLY-CHAIN-DRIFT:security` `soft` confidence `0.76`
    Route: TLR `Security, secrets, agency`, lane `security`, owner `ops`
@@ -171,7 +182,7 @@ No audited runtime boundary reclassifications declared.
    Rerun: `just security`
    Fingerprint: `sha256:3e21704bc51e05ff9b3194cbc4eea62a77cce19f572ea9056e29ca3ce474c7bd`
    Evidence: lockfile present, secret or dependency scan tooling found, provenance/SBOM tooling found, workflow linting tooling found
-2. `medium` `proof` `Justfile`
+3. `medium` `proof` `Justfile`
    Rule: `HLT-018-PERF-CONCURRENCY-DRIFT`
    Check: `HLT-018-PERF-CONCURRENCY-DRIFT:proof` `soft` confidence `0.76`
    Route: TLR `Verification`, lane `fast`, owner `workspace`
@@ -181,16 +192,6 @@ No audited runtime boundary reclassifications declared.
    Rerun: `just fast`
    Fingerprint: `sha256:2f2531223d7f7036c20d44b58cd52e64aa53ffd6cb85e01e541c1feff0c09cb2`
    Evidence: build acceleration markers found, targeted test/build commands found, locked dependency graph present, CI cache hint found
-3. `medium` `observability` `docs/testing.md`
-   Rule: `HLT-017-OPAQUE-OBSERVABILITY`
-   Check: `HLT-017-OPAQUE-OBSERVABILITY:observability` `soft` confidence `0.76`
-   Route: TLR `Repair`, lane `observability`, owner `standard`
-   Docs: `agent/JANKURAI_STANDARD.md#repair-receipts`
-   Reason: `Observability and repair evidence` scored 81 below the standard floor of 85
-   Fix: add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof
-   Rerun: `just score`
-   Fingerprint: `sha256:32a557e34c3317159b29be5db73dbff23f456d7ff2cff22b9363c020f56a593c`
-   Evidence: ops/observability directory present, repair receipts or raw artifact language found, agent-friendly exception pattern found, repair-hint and receipt convention are documented
 
 ## Policy
 
@@ -202,7 +203,7 @@ No audited runtime boundary reclassifications declared.
 
 1. `medium` `HLT-018-PERF-CONCURRENCY-DRIFT` `Justfile` - add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration
    Route: `Verification`/`fast`
-2. `medium` `HLT-017-OPAQUE-OBSERVABILITY` `docs/testing.md` - add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof
-   Route: `Repair`/`observability`
+2. `medium` `HLT-001-DEAD-MARKER` `.` - split large or ambiguous authored code into smaller semantic modules with focused tests
+   Route: `Entropy`/`fast`
 3. `medium` `HLT-016-SUPPLY-CHAIN-DRIFT` `.github/workflows/jankurai.yml` - wire secret, dependency, provenance, and workflow scans into an operational CI lane
    Route: `Security, secrets, agency`/`security`

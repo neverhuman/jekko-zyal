@@ -1,0 +1,21 @@
+{
+  "patents": [
+    {
+      "patent_id": "10550215",
+      "patent_title": "Two-dimensional polyaramid compositions and methods",
+      "patent_abstract": "A two-dimensional polymer formed from melamine and trimesic acid derivatives exhibiting high modulus.",
+      "patent_date": "2020-02-04",
+      "assignees": [{"assignee_organization": "Massachusetts Institute of Technology"}],
+      "inventors": [{"inventor_name_last": "Strano"}],
+      "cpcs": [{"cpc_group_id": "C08G"}]
+    },
+    {
+      "patent_id": "9999999",
+      "patent_title": "High-barrier epoxy-polyamide marine primer process",
+      "patent_abstract": "A solvent-borne epoxy-polyamide coating process with low VOC.",
+      "patent_date": "2019-06-11",
+      "assignees": [{"assignee_organization": "Acme Coatings"}],
+      "cpcs": [{"cpc_group_id": "C09D"}]
+    }
+  ]
+}

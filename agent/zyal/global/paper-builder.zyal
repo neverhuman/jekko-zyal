@@ -1,0 +1,37 @@
+# zyal: declarative target=flowgraph schema=zyal/flowgraph@1
+<<<ZYAL v1:daemon id=global-paper-builder>>>
+version: v1
+intent: daemon
+confirm: RUN_FOREVER
+id: global-paper-builder
+job:
+  name: ZYAL global paper builder
+  objective: Build arXiv-ready IEEE paper artifacts from verified evidence and data artifacts.
+stop:
+  all:
+    - shell:
+        command: cargo test -p paper-builder --locked --all-targets
+imports:
+  list:
+    - ref: zyal://global/paper-builder@1
+      kind: paper_builder
+tasks:
+  ledger: target/zyal/papers/build-ledger.jsonl
+workflow:
+  type: flowgraph
+  initial: intake
+  states: [intake, research, structure, draft, assemble, receipt]
+capabilities:
+  default: [workflow.call, artifact.write, render]
+  rules:
+    - id: paper-builder-workflow
+      tool: workflow.call
+      paths: ["crates/paper-builder/", "agent/zyal/global/paper-builder.zyal"]
+      decision: allow
+      reason: typed paper-builder workflow only; no network fetch capability
+evidence:
+  require_before_promote: [tex, bib, figures, pdf, arxiv_tar, receipts]
+observability:
+  report: target/zyal/papers/build_receipt.json
+<<<END_ZYAL id=global-paper-builder>>>
+ZYAL_ARM RUN_FOREVER id=global-paper-builder

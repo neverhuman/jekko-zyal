@@ -1,0 +1,23 @@
+{
+  "organic_results": [
+    {
+      "patent_id": "patent/US10550215B2/en",
+      "title": "Two-dimensional polyaramid compositions",
+      "snippet": "Melamine + trimesic acid 2D polymer with triangular pore lattice.",
+      "assignee": "Massachusetts Institute of Technology",
+      "filing_date": "2017-08-10",
+      "publication_date": "2020-02-04",
+      "inventors": ["Michael S. Strano"],
+      "patent_link": "https://patents.google.com/patent/US10550215B2/en",
+      "country_status": "US"
+    },
+    {
+      "patent_id": "patent/EP3000000A1/en",
+      "title": "Low-VOC epoxy-polyamide coating",
+      "snippet": "Two-component ambient-cure marine primer.",
+      "assignee": "Acme Coatings GmbH",
+      "publication_date": "2016-03-30",
+      "patent_link": "https://patents.google.com/patent/EP3000000A1/en"
+    }
+  ]
+}

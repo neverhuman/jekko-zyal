@@ -3,6 +3,7 @@
     ".github/": "ops",
     ".gitignore": "agent",
     ".gitlab-ci.yml": "ops",
+    ".jankurai/": "agent",
     "AGENTS.md": "agent",
     "Cargo.lock": "workspace",
     "Cargo.toml": "workspace",
@@ -27,7 +28,9 @@
     "contracts/README.md": "contracts",
     "crates/domain/": "workspace",
     "crates/domain/AGENTS.md": "agent",
-    "crates/domain/Cargo.toml": "workspace"
+    "crates/domain/Cargo.toml": "workspace",
+    "crates/paper-builder/": "workspace",
+    "crates/patent-search/": "workspace"
   },
   "workspace": "jekko-zyal"
 }

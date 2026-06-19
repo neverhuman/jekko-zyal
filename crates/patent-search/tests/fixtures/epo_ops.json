@@ -1,0 +1,29 @@
+{
+  "ops:world-patent-data": {
+    "ops:biblio-search": {
+      "@total-result-count": "2",
+      "ops:search-result": {
+        "ops:publication-reference": [
+          {
+            "@family-id": "68000000",
+            "document-id": {
+              "@document-id-type": "docdb",
+              "country": {"$": "EP"},
+              "doc-number": {"$": "3000000"},
+              "kind": {"$": "A1"}
+            }
+          },
+          {
+            "@family-id": "69000000",
+            "document-id": {
+              "@document-id-type": "docdb",
+              "country": {"$": "WO"},
+              "doc-number": {"$": "2019123456"},
+              "kind": {"$": "A1"}
+            }
+          }
+        ]
+      }
+    }
+  }
+}

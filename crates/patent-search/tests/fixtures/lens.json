@@ -1,0 +1,15 @@
+{
+  "total": 1,
+  "data": [
+    {
+      "lens_id": "077-902-810-895-203",
+      "abstract": "A two-dimensional polyaramid material and synthesis route.",
+      "biblio": {
+        "invention_title": [{"text": "Two-dimensional polyaramid material", "lang": "en"}],
+        "parties": {"applicants": [{"name": "Massachusetts Institute of Technology"}]},
+        "publication_reference": {"date": "2020-02-04", "jurisdiction": "US"},
+        "classifications_cpc": {"classifications": [{"symbol": "C08G73/00"}]}
+      }
+    }
+  ]
+}
